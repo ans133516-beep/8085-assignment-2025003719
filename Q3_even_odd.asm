@@ -1,0 +1,27 @@
+; Name: Anas Ali Amr
+; Student ID: 2025003719
+; Section: 6
+; Question: Q3 Count Even and Odd Numbers
+
+LXI H, 2500H
+MOV C, M
+MVI D, 00H
+MVI E, 00H
+
+LOOP: INX H
+MOV A, M
+ANI 01H
+JZ EVEN_NUM 
+INR E
+JMP NEXT_STEP
+
+EVEN_NUM: INR D
+
+NEXT_STEP: DCR C
+JNZ LOOP
+
+LXI H, 2600H
+MOV M, D
+INX H
+MOV M, E
+HLT
